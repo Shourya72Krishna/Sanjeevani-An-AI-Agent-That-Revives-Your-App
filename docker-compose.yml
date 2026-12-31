@@ -1,0 +1,10 @@
+services:
+  api:
+    build: ./app
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./config:/config:ro"]
+    mem_limit: 256m
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
+    mem_limit: 128m
